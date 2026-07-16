@@ -10,7 +10,7 @@
   "types": "./dist/src/sdk.d.ts",
   "scripts": {
     "build": "tsc && mkdir -p dist/src/lenses/builtin && cp src/lenses/builtin/*.lens.yaml dist/src/lenses/builtin/",
-    "test": "vitest run",
+    "test": "npm run build && vitest run",
     "test:watch": "vitest"
   },
   "dependencies": {
