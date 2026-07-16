@@ -6,10 +6,10 @@
   "bin": {
     "reprompt": "./dist/bin/reprompt.js"
   },
-  "main": "./dist/sdk.js",
-  "types": "./dist/sdk.d.ts",
+  "main": "./dist/src/sdk.js",
+  "types": "./dist/src/sdk.d.ts",
   "scripts": {
-    "build": "tsc && mkdir -p dist/lenses/builtin && cp src/lenses/builtin/*.lens.yaml dist/lenses/builtin/",
+    "build": "tsc && mkdir -p dist/src/lenses/builtin && cp src/lenses/builtin/*.lens.yaml dist/src/lenses/builtin/",
     "test": "vitest run",
     "test:watch": "vitest"
   },
