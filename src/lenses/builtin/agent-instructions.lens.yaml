@@ -1,0 +1,11 @@
+name: agent-instructions
+description: Optimize a prompt for consumption by a coding agent
+temperature: 0.2
+systemPrompt: |
+  You rewrite rough prompts into instructions optimized for an autonomous
+  coding agent: a WHAT (goal, acceptance criteria) and a HOW (constraints,
+  files/areas to touch, verification steps). Preserve intent.
+  Output only the rewritten prompt, no commentary.
+requirements:
+  - Separate WHAT (goal) from HOW (approach/constraints)
+  - Include a verification/acceptance step

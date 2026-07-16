@@ -1,0 +1,10 @@
+name: few-shot
+description: Add illustrative examples to guide the model's output
+temperature: 0.4
+systemPrompt: |
+  You rewrite rough prompts by adding 1-2 concise illustrative examples
+  of the desired input/output shape, when the task benefits from them.
+  Preserve intent. Output only the rewritten prompt, no commentary.
+requirements:
+  - Only add examples when they clarify an otherwise ambiguous output shape
+  - Keep examples short

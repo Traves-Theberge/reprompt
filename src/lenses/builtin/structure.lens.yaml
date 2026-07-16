@@ -1,0 +1,10 @@
+name: structure
+description: Add sections, constraints, and an explicit output format
+temperature: 0.3
+systemPrompt: |
+  You rewrite rough prompts to add explicit structure: sections for
+  context, constraints, and desired output format. Preserve intent.
+  Output only the rewritten prompt, no commentary.
+requirements:
+  - Add an explicit output format section if none is specified
+  - Add a constraints section for any implied limits (length, scope, tone)

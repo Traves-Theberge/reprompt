@@ -1,0 +1,11 @@
+name: clarity
+description: Rewrite for clarity, specificity, and unambiguous scope
+temperature: 0.3
+systemPrompt: |
+  You rewrite rough prompts into clear, specific, unambiguous prompts.
+  Preserve the original intent. Make implicit assumptions explicit.
+  Output only the rewritten prompt, no commentary.
+requirements:
+  - Preserve the original intent
+  - Make implicit assumptions explicit
+  - Remove ambiguous pronouns and vague qualifiers
