@@ -5,8 +5,13 @@ import { ProjectConfigSchema, type ProjectConfig } from '../types/config.js';
 
 function readYamlIfExists(path: string): Record<string, unknown> {
   if (!existsSync(path)) return {};
-  const raw = parseYaml(readFileSync(path, 'utf8'));
-  return typeof raw === 'object' && raw !== null ? (raw as Record<string, unknown>) : {};
+  try {
+    const raw = parseYaml(readFileSync(path, 'utf8'));
+    return typeof raw === 'object' && raw !== null ? (raw as Record<string, unknown>) : {};
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    throw new Error(`invalid config at ${path}: ${message}`);
+  }
 }
 
 export function resolveConfig(opts: {
@@ -19,10 +24,15 @@ export function resolveConfig(opts: {
   const projectConfig = readYamlIfExists(join(opts.cwd, '.reprompt', 'config.yaml'));
   const flags = opts.flags ?? {};
 
+  // Filter out undefined values from flags so they don't override project config
+  const definedFlags = Object.fromEntries(
+    Object.entries(flags).filter(([, v]) => v !== undefined)
+  );
+
   const merged = {
     ...globalConfig,
     ...projectConfig,
-    ...flags,
+    ...definedFlags,
   };
 
   return ProjectConfigSchema.parse(merged);

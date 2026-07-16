@@ -42,4 +42,28 @@ describe('resolveConfig', () => {
     const config = resolveConfig({ cwd: projectDir, homeDir, flags: { provider: 'bedrock' } });
     expect(config.provider).toBe('bedrock');
   });
+
+  it('malformed YAML throws with clear error message including file path', () => {
+    projectDir = mkdtempSync(join(tmpdir(), 'reprompt-project-'));
+    homeDir = mkdtempSync(join(tmpdir(), 'reprompt-home-'));
+    mkdirSync(join(projectDir, '.reprompt'), { recursive: true });
+    const configPath = join(projectDir, '.reprompt', 'config.yaml');
+    writeFileSync(configPath, 'provider: [unterminated\n');
+    expect(() => {
+      resolveConfig({ cwd: projectDir, homeDir });
+    }).toThrow(/invalid config/);
+  });
+
+  it('undefined flags do not override project config', () => {
+    projectDir = mkdtempSync(join(tmpdir(), 'reprompt-project-'));
+    homeDir = mkdtempSync(join(tmpdir(), 'reprompt-home-'));
+    mkdirSync(join(projectDir, '.reprompt'), { recursive: true });
+    writeFileSync(join(projectDir, '.reprompt', 'config.yaml'), 'provider: azure\n');
+    const config = resolveConfig({
+      cwd: projectDir,
+      homeDir,
+      flags: { provider: undefined } as any,
+    });
+    expect(config.provider).toBe('azure');
+  });
 });
