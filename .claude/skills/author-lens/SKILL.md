@@ -27,10 +27,13 @@ on). Schema (defined in `src/types/lens.ts`):
 ```yaml
 name: my-lens                # required, non-empty string — the lens's identity
 description: One-line summary of what this lens does   # required, non-empty string
-model: null                  # optional — a "<provider>:<model>" string to
-                              # override the project's configured model for
-                              # this lens only. Leave null/omit to use the
-                              # config's default provider+model.
+model: null                  # optional — a bare model name (e.g.
+                              # claude-haiku-4-5, NOT "anthropic:claude-haiku-4-5")
+                              # to override the model used for this lens only.
+                              # Leave null/omit to use the config's default model.
+                              # NOTE: this can only override the model name — it
+                              # always resolves under the project's already-
+                              # configured `provider`; a lens cannot switch providers.
 temperature: 0.3             # optional, 0-2, default 0.3
 maxTokens: null               # optional, positive integer, or omit/null for no limit
 systemPrompt: |                # required, non-empty — the instruction sent
