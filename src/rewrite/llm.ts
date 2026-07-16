@@ -29,6 +29,6 @@ export async function rewriteLlm(
     lens: lens.name,
     mode: 'llm',
     provider: config.provider,
-    model: config.model,
+    model: effectiveConfig.model,
   };
 }

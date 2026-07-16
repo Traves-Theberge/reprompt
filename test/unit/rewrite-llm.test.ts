@@ -50,10 +50,11 @@ describe('rewriteLlm', () => {
       model: 'claude-haiku-4-5',
     });
 
-    await rewriteLlm('rough prompt', { ...lens, source: 'builtin', filePath: 'x' }, config);
+    const result = await rewriteLlm('rough prompt', { ...lens, source: 'builtin', filePath: 'x' }, config);
 
     expect(resolveModel).toHaveBeenCalledWith(
       expect.objectContaining({ model: 'claude-haiku-4-5' })
     );
+    expect(result.model).toBe('claude-haiku-4-5');
   });
 });
